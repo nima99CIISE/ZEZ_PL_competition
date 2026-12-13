@@ -1,0 +1,124 @@
+==========================================================================
+A. mandate versus the no-policy benchmark (compact e-van)
+==========================================================================
+no policy: CS 1.9771, profits 1.6476, diesel vkm 6535/day (1.92 t CO2/day)
+phi_d=0.0069: max over radii of W(R)-W0 = -0.00002 at R=0.05;  R* = 0.00;  W(Rbar-)-W0 = -0.1498
+phi_d=0.05: max over radii of W(R)-W0 = -0.00001 at R=0.05;  R* = 0.00;  W(Rbar-)-W0 = -0.1454
+phi_d=0.1: max over radii of W(R)-W0 = -0.00001 at R=0.05;  R* = 0.00;  W(Rbar-)-W0 = -0.1403
+
+  R    arch     dCS     dProfit  d(vkm)/day  tCO2/day  dW(0.05)  van-branch dW  cost EUR/in-zone parcel  EUR/tCO2
+  0.99 S-S      +0.0003  -0.0009       -249    0.073   -0.0005    -0.0057        0.021              577
+  1.98 S-S      -0.0013  -0.0022      -1002    0.294   -0.0027    -0.0230        0.027              743
+  3.02 S-S      -0.0072  -0.0048      -2345    0.688   -0.0102    -0.0537        0.041              1,099
+  4.01 E-E      -0.0659  -0.0327      -4188    1.228   -0.0953    -0.0953        0.192              5,048
+  4.95 E-E      -0.1001  -0.0504      -6404    1.878   -0.1454    -0.1454        0.194              5,038
+
+  exact radii:
+  1.00 S-S km avoided     254  tCO2 0.07  dCS +0.03  dPi -0.09  dW -0.05  vans-only dW -0.58  cost/in-zone parcel 0.021  EUR/t 573  prices [3.15  2.723] shares [0.47   0.3401]
+  2.00 S-S km avoided    1022  tCO2 0.30  dCS -0.14  dPi -0.22  dW -0.28  vans-only dW -2.34  cost/in-zone parcel 0.028  EUR/t 760  prices [3.152 2.724] shares [0.4697 0.34  ]
+  3.00 S-S km avoided    2314  tCO2 0.68  dCS -0.69  dPi -0.47  dW -0.98  vans-only dW -5.30  cost/in-zone parcel 0.040  EUR/t 1,082  prices [3.159 2.731] shares [0.4691 0.3398]
+  4.00 E-E km avoided    4168  tCO2 1.22  dCS -6.56  dPi -3.26  dW -9.48  vans-only dW -9.48  cost/in-zone parcel 0.192  EUR/t 5,048  prices [3.226 2.811] shares [0.4656 0.3336]
+  4.95 E-E km avoided    6404  tCO2 1.88  dCS -10.01  dPi -5.04  dW -14.54  vans-only dW -14.54  cost/in-zone parcel 0.194  EUR/t 5,038  prices [3.267 2.858] shares [0.4631 0.3303]
+==========================================================================
+B. break-even damage valuation; optimal radius as damage rises
+==========================================================================
+smallest break-even damage over radii: 0.166 EUR/vkm at R=1.04 (3 times the Handbook value)
+   break-even at R=0.99: 0.169 EUR/vkm
+   break-even at R=1.98: 0.218 EUR/vkm
+   break-even at R=3.02: 0.322 EUR/vkm
+   break-even at R=4.95: 1.478 EUR/vkm
+   phi_d= 0.05: R*=0.00  gain=0.00000
+   phi_d= 0.10: R*=0.00  gain=0.00000
+   phi_d= 0.50: R*=2.57  gain=0.00767
+   phi_d= 1.00: R*=3.47  gain=0.02742
+   phi_d= 1.50: R*=3.47  gain=0.05207
+   phi_d= 2.00: R*=3.47  gain=0.07673
+   phi_d= 2.50: R*=4.95  gain=0.10412
+   phi_d= 3.00: R*=4.95  gain=0.15504
+   phi_d= 4.00: R*=4.95  gain=0.25689
+   phi_d= 5.00: R*=4.95  gain=0.35874
+   phi_d= 7.50: R*=4.95  gain=0.61335
+   phi_d=10.00: R*=4.95  gain=0.86797
+   optimal radius turns positive at phi_d=0.17 (R*=1.04); reaches the bike range at phi_d=0.90; reaches the whole city at phi_d=2.45
+==========================================================================
+C. full-size electric vans (C_E = 200)
+==========================================================================
+no-policy equilibrium: E-E citywide; profits [1.0612 0.6185], CS 2.0292, diesel vkm 0/day, W 3.7089 (all-diesel allocation: 3.6195)
+mandate at 20 radii: equilibria ['E-E'], largest |W(R) - W(no policy)| = 3.60e-08  -> the mandate does not bind
+
+per-parcel friction F on electric-van operation (fleet replacement, charging):
+   F=0.00: no-policy eq E-E; best mandate gain +0.00000 at R=4.21 (E-E)
+   F=0.01: no-policy eq E-E; best mandate gain +0.00000 at R=4.21 (E-E)
+   F=0.02: no-policy eq E-E; best mandate gain +0.00000 at R=4.21 (E-E)
+   F=0.03: no-policy eq E-E; best mandate gain +0.00000 at R=4.21 (E-E)
+   F=0.04: no-policy eq E-E; best mandate gain +0.00000 at R=4.21 (E-E)
+   F=0.05: no-policy eq E-E; best mandate gain +0.00000 at R=4.21 (E-E)
+   F=0.06: no-policy eq E-E; best mandate gain +0.00000 at R=4.21 (E-E)
+   F=0.07: no-policy eq E-E; best mandate gain +0.00000 at R=4.21 (E-E)
+   F=0.08: no-policy eq E-E; best mandate gain +0.00000 at R=4.21 (E-E)
+   F=0.09: no-policy eq D-D; best mandate gain -0.00001 at R=0.25 (E-E)
+   F=0.10: no-policy eq D-D; best mandate gain -0.00003 at R=0.25 (E-E)
+   F=0.11: no-policy eq D-D; best mandate gain -0.00006 at R=0.25 (E-E)
+   F=0.12: no-policy eq D-D; best mandate gain -0.00008 at R=0.25 (E-E)
+   F=0.13: no-policy eq D-D; best mandate gain -0.00011 at R=0.25 (E-E)
+   F=0.14: no-policy eq D-D; best mandate gain -0.00013 at R=0.25 (E-E)
+   F=0.15: no-policy eq D-D; best mandate gain -0.00016 at R=0.25 (E-E)
+   F=0.16: no-policy eq D-D; best mandate gain -0.00019 at R=0.25 (E-E)
+   no-policy equilibrium changes at F = 0.0812: E-E -> D-E
+   no-policy equilibrium changes at F = 0.0888: D-E -> D-D
+   phi_d=0.0069: a mandate raises welfare for F in (0.0889, 0.0894); width 0.0005 EUR/parcel
+   phi_d=0.05: a mandate raises welfare for F in (0.0889, 0.0894); width 0.0005 EUR/parcel
+   phi_d=0.1: a mandate raises welfare for F in (0.0889, 0.0929); width 0.0040 EUR/parcel
+   F=0.083: no-policy eq D-E; phi_d=0.05: best mandate gain +0.00060 at R=4.95 (E-E)
+   F=0.083: no-policy eq D-E; phi_d=0.1: best mandate gain +0.00331 at R=4.95 (E-E)
+   F=0.085: no-policy eq D-E; phi_d=0.05: best mandate gain -0.00000 at R=0.25 (E-E)
+   F=0.085: no-policy eq D-E; phi_d=0.1: best mandate gain +0.00212 at R=4.95 (E-E)
+   F=0.087: no-policy eq D-E; phi_d=0.05: best mandate gain -0.00001 at R=0.25 (E-E)
+   F=0.087: no-policy eq D-E; phi_d=0.1: best mandate gain +0.00094 at R=4.95 (E-E)
+   fine scan of the friction (EUR/parcel) at which a mandate raises welfare:
+   phi_d=0.0069: no friction level on the grid at which a mandate raises welfare
+   phi_d=0.05: gains for F in [0.08125, 0.08900] (13 grid points); no-policy equilibria there: ['D-D', 'D-E']; largest gain 0.00168
+   phi_d=0.1: gains for F in [0.08125, 0.09225] (44 grid points); no-policy equilibria there: ['D-D', 'D-E']; largest gain 0.00445
+==========================================================================
+D. compliance architecture by e-van capacity
+==========================================================================
+   C_E= 32: no-policy D-D; path starts E-E, switches [(0.3562, 'E-E', 'S-E'), (0.4069, 'S-E', 'S-S'), (3.5, 'S-S', 'E-E')]; van premium at R=3 +0.298; dW(R=3) -0.0102
+   C_E= 40: no-policy D-D; path starts E-E, switches [(0.4153, 'E-E', 'S-E'), (0.4724, 'S-E', 'S-S'), (3.5, 'S-S', 'E-E')]; van premium at R=3 +0.210; dW(R=3) -0.0102
+   C_E= 48: no-policy D-D; path starts E-E, switches [(0.478, 'E-E', 'S-E'), (0.5411, 'S-E', 'S-S'), (3.5, 'S-S', 'E-E')]; van premium at R=3 +0.152; dW(R=3) -0.0102
+   C_E= 56: no-policy D-D; path starts E-E, switches [(0.5487, 'E-E', 'S-E'), (0.6169, 'S-E', 'S-S'), (3.5, 'S-S', 'E-E')]; van premium at R=3 +0.110; dW(R=3) -0.0102
+   C_E= 64: no-policy D-D; path starts E-E, switches [(0.6348, 'E-E', 'S-E'), (0.7062, 'S-E', 'S-S'), (3.5, 'S-S', 'E-E')]; van premium at R=3 +0.079; dW(R=3) -0.0102
+   C_E= 72: no-policy D-D; path starts E-E, switches [(0.7564, 'E-E', 'S-E'), (0.8242, 'S-E', 'S-S'), (1.7191, 'S-S', 'E-S'), (1.75, 'E-S', 'S-S'), (3.3051, 'S-S', 'E-S'), (3.5, 'E-S', 'E-E')]; van premium at R=3 +0.055; dW(R=3) -0.0102
+   C_E= 80: no-policy D-D; path starts E-E, switches [(1.0384, 'E-E', 'E-S'), (1.5599, 'E-S', 'E-E'), (1.75, 'E-E', 'S-S'), (2.3444, 'E-S', 'E-E'), (2.4749, 'E-E', 'E-S'), (3.0654, 'E-S', 'E-E')]; van premium at R=3 +0.036; dW(R=3) -0.0078
+   C_E= 88: no-policy D-D; path starts E-E, switches []; van premium at R=3 +0.020; dW(R=3) -0.0023
+   C_E= 92: no-policy D-D; path starts E-E, switches []; van premium at R=3 +0.013; dW(R=3) +0.0004
+   C_E= 96: no-policy E-E; path starts E-E, switches []; van premium at R=3 +0.006; dW(R=3) +0.0000
+   C_E=120: no-policy E-E; path starts E-E, switches []; van premium at R=3 -0.023; dW(R=3) +0.0000
+   C_E=160: no-policy E-E; path starts E-E, switches []; van premium at R=3 -0.052; dW(R=3) +0.0000
+   C_E=200: no-policy E-E; path starts E-E, switches []; van premium at R=3 -0.069; dW(R=3) +0.0000
+   phi_d=0.0069: a binding mandate raises welfare for C_E above 93.0 (and below the private-parity capacity)
+   phi_d=0.05: a binding mandate raises welfare for C_E above 91.2 (and below the private-parity capacity)
+   phi_d=0.1: a binding mandate raises welfare for C_E above 88.4 (and below the private-parity capacity)
+   largest capacity on the raster with hubs at some radius: 82
+   raster labels: ['E-E', 'E-S', 'S-E', 'S-S'] | no-policy: ['D-D', 'E-E']
+==========================================================================
+E. fee at the common radius R = 3 (compact e-van)
+==========================================================================
+mandate at R=3: S-S, W = 3.60963 (no policy 3.61947), diesel vkm 4220/day, in-zone diesel vkm 0
+[3s] equilibria per fee level: [1]
+   tau=0.00: D-D  W=3.61947 rev=0.00000 in-zone diesel vkm=1180/day total 6535
+   tau=0.40: D-S  W=3.61565 rev=0.00420 in-zone diesel vkm=660/day total 5447
+   tau=0.60: S-S  W=3.60963 rev=0.00000 in-zone diesel vkm=0/day total 4220
+   architecture changes at tau = 0.372: D-D -> D-S
+   architecture changes at tau = 0.568: D-S -> S-S
+best fee: tau*=0.00 (D-D), W=3.61947;  fee at tau=0: W=3.61947 (through-traffic exclusion only; no policy 3.61947)
+Pigouvian fee tau=phi_d=0.05: D-D, W=3.61929, revenue 0.00094 (0.0026 per in-zone parcel potential), in-zone diesel vkm 1180/day versus 1180 at tau=0
+plateau: W_fee(tau=12.0) - W_mandate = +0.00e+00 (S-S)
+
+common abatement (total diesel vkm avoided per day, relative to no policy):
+   target  25 vkm/day: mandate radius 0.30 abates 23, surplus change -0.00053;  fee tau=0.40 (D-S) abates 1088, surplus change -0.00469
+   target  50 vkm/day: mandate radius 0.45 abates 51, surplus change -0.00120;  fee tau=0.40 (D-S) abates 1088, surplus change -0.00469
+   target 100 vkm/day: mandate radius 0.64 abates 105, surplus change -0.00076;  fee tau=0.40 (D-S) abates 1088, surplus change -0.00469
+   target 150 vkm/day: mandate radius 0.79 abates 159, surplus change -0.00064;  fee tau=0.40 (D-S) abates 1088, surplus change -0.00469
+   target 200 vkm/day: mandate radius 0.89 abates 202, surplus change -0.00062;  fee tau=0.40 (D-S) abates 1088, surplus change -0.00469
+
+wrote out/policy.json

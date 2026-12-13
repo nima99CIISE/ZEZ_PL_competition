@@ -1,0 +1,10 @@
+  R   prof   coverage   in-zone geo  annulus geo   -K'      response    total      finite diff   error
+  1.0  E-E  -0.008936  -0.000022  -0.000150  +0.000000  -0.002571  -0.011680  -0.011680  1.8e-11
+  3.0  E-E  -0.026982  -0.000501  -0.000209  +0.000000  -0.007995  -0.035687  -0.035687  2.4e-11
+  4.0  E-E  -0.036114  -0.000846  -0.000045  +0.000000  -0.010903  -0.047908  -0.047908  1.9e-12
+  1.0  S-S  +0.002032  -0.002073  -0.000150  -0.000000  -0.000405  -0.000596  -0.000596  9.3e-12
+  2.2  S-S  -0.000158  -0.006896  -0.000243  -0.000000  -0.002694  -0.009990  -0.009990  1.8e-11
+  3.0  S-S  -0.001587  -0.010142  -0.000210  -0.000000  -0.004208  -0.016147  -0.016147  4.2e-12
+
+frozen-response appraisal (van compliance, exact geometry): end value -0.11607; largest deviation from the chord in lambda 0.00037 (0.3 percent of the end value); maximiser at R = 0.00
+in-zone stem, carrier 1: 8.000 km at R=0, 8.141 at R=3, 8.398 at R=5

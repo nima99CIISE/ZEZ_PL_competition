@@ -1,0 +1,30 @@
+==========================================================================
+A. Dutch path with the finite-route correction
+==========================================================================
+equilibria per radius: [1]
+  switch at R=0.0559: X-X -> E-X; in-zone parcels/day at baseline shares: 4, 3
+  switch at R=0.0680: E-X -> E-X; in-zone parcels/day at baseline shares: 5, 4
+  switch at R=0.0840: E-X -> E-X; in-zone parcels/day at baseline shares: 8, 6
+  switch at R=0.1190: E-X -> E-E; in-zone parcels/day at baseline shares: 17, 12
+  switch at R=0.5443: E-E -> S-E; in-zone parcels/day at baseline shares: 350, 253
+  switch at R=0.6292: S-E -> S-S; in-zone parcels/day at baseline shares: 468, 339
+  switch at R=3.5000: S-S -> E-E; in-zone parcels/day at baseline shares: 14480, 10475
+
+routes at selected radii (baseline shares):
+  R=0.119: parcels/day [17. 12.]; compact-van tours [0.3 0.3]; hubs 1; feeder load per hub [17. 12.] of 1200; bike tours [1. 0.]
+  R=0.5: parcels/day [296. 214.]; compact-van tours [6.2 4.5]; hubs 1; feeder load per hub [296. 214.] of 1200; bike tours [11.  8.]
+  R=1.0: parcels/day [1182.  855.]; compact-van tours [24.6 17.8]; hubs 1; feeder load per hub [1182.  855.] of 1200; bike tours [44. 32.]
+  R=2.0: parcels/day [4728. 3420.]; compact-van tours [98.5 71.3]; hubs 2; feeder load per hub [2364. 1710.] of 1200; bike tours [175. 127.]
+  R=3.0: parcels/day [10638.  7696.]; compact-van tours [221.6 160.3]; hubs 3; feeder load per hub [3546. 2565.] of 1200; bike tours [394. 285.]
+==========================================================================
+B. thin-market experiment (no zone, diesel)
+==========================================================================
+continuous approximation: both-serve profits turn negative at theta=3.98e-04 (market 25 parcels/day, density 0.32/km2); carrier volumes [11.8  0. ] parcels/day; parcels per route [11.8  0. ]; tour time [2.  0.6] h; km between stops [1.70000e+00 1.38199e+04]; profits [ 0.483 -0.   ]; monopoly profits 0.483, 0.143
+finite-route: both-serve profits turn negative at theta=1.26e-03 (market 79 parcels/day, density 1.01/km2); carrier volumes [35.1 22.7] parcels/day; parcels per route [35.1 22.7]; tour time [3.5 2.8] h; km between stops [1.  1.2]; profits [ 0.389 -0.046]; monopoly profits 0.817, 0.384
+==========================================================================
+C. physical reading of the stylised examples
+==========================================================================
+  Numerical example 1 (B=2.5): with the calibrated diesel routing coefficient b_D=0.953, B corresponds to a market density of 0.145 parcels/km2/day (11 parcels/day in the 5-km disc); Dutch density is 801, a factor 5,504 higher
+  Proposition 1 instance, in-zone (B=2.5): with the calibrated diesel routing coefficient b_D=0.953, B corresponds to a market density of 0.145 parcels/km2/day (11 parcels/day in the 5-km disc); Dutch density is 801, a factor 5,504 higher
+  Numerical example 2, mandate (B=2.512): with the calibrated diesel routing coefficient b_D=0.953, B corresponds to a market density of 0.144 parcels/km2/day (11 parcels/day in the 5-km disc); Dutch density is 801, a factor 5,557 higher
+  verification cases (B=0.22): with the calibrated diesel routing coefficient b_D=0.953, B corresponds to a market density of 18.781 parcels/km2/day (1475 parcels/day in the 5-km disc); Dutch density is 801, a factor 43 higher

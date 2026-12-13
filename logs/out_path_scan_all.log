@@ -1,0 +1,9 @@
+case U: Hbar=1.29  branch exists on 100% of (1,Hbar] grid
+   H*=1.152  Phi'(H*)=-0.0322  min(s-sigma) over branch=[0.0757 0.0287]  min(s - dpsi) = 0.0554
+   #fixed points found on branch: 1
+case U2: Hbar=17.15  branch exists on 100% of (1,Hbar] grid
+   H*=6.672  Phi'(H*)=0.4718  min(s-sigma) over branch=[0.3118 0.1644]  min(s - dpsi) = 0.0722
+   #fixed points found on branch: 1
+case T: Hbar=20.23  branch exists on 100% of (1,Hbar] grid
+   H*=9.395  Phi'(H*)=0.3340  min(s-sigma) over branch=[0.2785 0.1391 0.0677]  min(s - dpsi) = 0.0722
+   #fixed points found on branch: 1

@@ -1,0 +1,70 @@
+======================================================================
+(0) baseline equilibrium and BR verification
+  baseline: p0=3.4027 s0=0.4333 s_pickup=0.1334
+    [BR check baseline] p*=3.4027 global BR=3.4027 -> OK
+    [BR check mandate R=3] p*=3.5793 global BR=3.5793 -> OK
+
+======================================================================
+(1) second-best radius: naive linearity + gradient identity + bias
+  baseline phi(s0)=0.5891, premium rate dA*s0+dB*sqrt(s0)=0.2402
+  gamma=0.5: naive dW/dlambda=+0.1086 -> R_naive=5.00;  R*_endog=4.310 (interior; unimodal on grid: True)
+    welfare cost of naive corner: W(R*)-W(Rbar)=0.00225
+    identity at R=2.5: dW/dR(FD)=+0.005869  formula=+0.005869  |diff|=1.31e-12
+    wedge omega=+1.0474 (markup=1.4163, damage-relief=0.3690), ds/dR=-0.00772
+  gamma=3.0: naive dW/dlambda=+3.0543 -> R_naive=5.00;  R*_endog=5.000 (corner; unimodal on grid: True)
+    identity at R=2.5: dW/dR(FD)=+0.614445  formula=+0.614445  |diff|=3.34e-11
+    wedge omega=-0.7974 (markup=1.4163, damage-relief=2.2137), ds/dR=-0.00772
+
+======================================================================
+(2) fee vs mandate (R=3)
+  solver cross-check: FOC iter p=[3.4537 3.5631] vs global [3.4537 3.5631]  max diff=1.3e-08
+  [baseline premium, gamma=1] gamma=1.0, premium (dA,dB)=(0.6,-0.03); tau_bar=1.00
+    W_mandate=1.8033  W_fee(0)=1.5709
+    sup_tau W_fee=1.8033 at tau*=0.400 (arch EE); Pigouvian gam*e_D=1.00; tau*<Pigouvian: True
+    for tau>tau_bar: unique arch eq EE and W_fee=W_mandate: True
+    dominance sup W_fee>=W_mandate: True; strict: False
+    tau* is interior (fee actively used, arch EE)
+
+  [expensive compliance, gamma=1] gamma=1.0, premium (dA,dB)=(1.5,0.0); tau_bar=2.50
+    W_mandate=1.4875  W_fee(0)=1.5709
+    sup_tau W_fee=1.5709 at tau*=0.000 (arch DD); Pigouvian gam*e_D=1.00; tau*<Pigouvian: True
+    for tau>tau_bar: unique arch eq EE and W_fee=W_mandate: True
+    dominance sup W_fee>=W_mandate: True; strict: True
+
+  [expensive compliance, gamma=2] gamma=2.0, premium (dA,dB)=(1.5,0.0); tau_bar=2.50
+    W_mandate=0.7831  W_fee(0)=0.3926
+    sup_tau W_fee=0.7831 at tau*=1.050 (arch EE); Pigouvian gam*e_D=2.00; tau*<Pigouvian: True
+    for tau>tau_bar: unique arch eq EE and W_fee=W_mandate: True
+    dominance sup W_fee>=W_mandate: True; strict: False
+    tau* is interior (fee actively used, arch EE)
+
+  [very expensive compliance, gamma=2] gamma=2.0, premium (dA,dB)=(2.5,0.0); tau_bar=4.17
+    W_mandate=0.5097  W_fee(0)=0.3926
+    sup_tau W_fee=0.5097 at tau*=1.750 (arch EE); Pigouvian gam*e_D=2.00; tau*<Pigouvian: True
+    for tau>tau_bar: unique arch eq EE and W_fee=W_mandate: True
+    dominance sup W_fee>=W_mandate: True; strict: False
+    tau* is interior (fee actively used, arch EE)
+
+  2x2 arch game at tau=0.40: pi(D|D)=0.5076 pi(E|D)=0.5108 pi(D|E)=0.5212 pi(E|E)=0.5240
+    E-E is an arch equilibrium
+  2x2 arch game at tau=1.50: pi(D|D)=0.3784 pi(E|D)=0.5938 pi(D|E)=0.3242 pi(E|E)=0.5240
+    E-E is an arch equilibrium
+  dominance bound: Mbar=2.8892, tau_tilde=14.86  (observed tipping ~0.4 < tau_bar=1.0 << tau_tilde)
+    at tau=1.01*tau_tilde: max_p pi^D (most favorable rival) = -0.0000 <= 0: True
+  part (ii): Hbar=47.4, guaranteed out-of-zone profit v=0.0404 > 0: True
+    conservative closed-form threshold ~925; selection-free comparison sup pi^D < v closes empirically at tau ~ 8.75
+  Pigouvian alignment at tau=gam: marginal fee=0.356750 = marginal damage=0.356750: True  (both carry the same 1/2 on the density term)
+
+======================================================================
+(3) structural risk: mandate multiplicity vs fee uniqueness
+  mandate coefficients: A=1.192 B=2.512 sigma=0.568
+  mandate: #equilibria=2
+    p*=[ 4.78 25.  ] s*=[0.5655 0.    ] profits=[ 0.1402 -0.    ]
+    p*=[25.    4.78] s*=[0.     0.5655] profits=[-0.      0.1402]
+  symmetric FOC root p=4.571: profit=-0.2577; best deviation p=25.000 -> -0.0000: NOT an equilibrium
+  fee (tau=1) coefficients: A=1.384 B=0.720 sigma=0.047
+  fee: #equilibria=1
+    p*=[3.466 3.466] s*=[0.4633 0.4633]
+  per-parcel in-zone fee cost 0.854 < compliance premium 3.295: True  (voluntary-compliance threshold tau_bar=max(dA/ar,dB/br)=6.60)
+
+Environment: see verification section of the supplement.

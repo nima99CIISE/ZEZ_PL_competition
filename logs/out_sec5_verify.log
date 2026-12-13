@@ -1,0 +1,11 @@
+(1) R-decomposition check
+  equilibrium: s=[0.5015 0.3358], H=6.1446
+  d ln(s1/s2)/dR: formula=0.040498  finite-diff=0.040498  match=True
+  dH/dR: formula=-0.73770  finite-diff=-0.73770
+  decomposition: differential-burden term=0.072585, contraction term=-0.032087
+  equal-intercept-burden case: d ln ratio/dR = 0.011708 (sign shows net of sensitivity vs contraction)
+
+(2) hub-adoption thresholds: engineering (AC crossing) vs strategic (profit crossing)
+  engineering adoption threshold delta_dagger (density units): None
+  strategic adoption threshold delta_A: None
+  at dbar=6.0: rival profit E->S: 0.2963 -> 0.2741 (falls: True); rival share 0.3152->0.3011

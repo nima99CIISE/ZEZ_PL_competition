@@ -1,0 +1,20 @@
+Point 1: symmetric FOC roots in M2:
+  p=4.3647  s=0.4054  pi''(s)=-3.393 (local max)  profit=-0.2277
+  p=7.3783  s=0.0517  pi''(s)=+35.292 (local min)  profit=-0.2387
+  -> claim 'no symmetric FOC root in [2,10]' was FALSE (brentq needed sign change; bug confirmed)
+
+Point 6: identity max error: 3.55e-15
+  beta=1.226, B=0.22: s_hat=0.004466  sigma=(betaB/4)^2=0.004547  s_hat<=sigma: True
+  beta=1.226, B=0.25: s_hat=0.005738  sigma=(betaB/4)^2=0.005871  s_hat<=sigma: True
+  beta=1.2, B=2.5: s_hat=0.214330  sigma=(betaB/4)^2=0.562500  s_hat<=sigma: True
+
+Points 4-5: case U
+  firm 0: s_min on box=4.23e-07  vs sigma=4.5468e-03  -> Thm1 hypothesis FAILS
+  firm 1: s_min on box=2.47e-07  vs sigma=5.8714e-03  -> Thm1 hypothesis FAILS
+  firm 0 FOC roots (rival at eq): ['p=3.0618,s=0.091120', 'p=7.3078,s=0.000550']
+  firm 1 FOC roots (rival at eq): ['p=3.4675,s=0.041050', 'p=6.3457,s=0.001255']
+
+Invariant-box (interval BR-bound) iteration, case U:
+  converged box after 1 iters: lo=[6.3928 5.6663] hi=[12. 12.]
+  firm 0: min share in box=0.0000 >= sigma=0.0045? False
+  firm 1: min share in box=0.0000 >= sigma=0.0059? False

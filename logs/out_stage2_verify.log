@@ -1,0 +1,16 @@
+======================================================================
+TIPPING CHECK: continuation-profit matrix of the stage-2 subgame {E,X}
+  theta=('E', 'E'): #stage3-eq=1  p*=[3.752 3.752]  Pi=[0.1244 0.1244]
+  theta=('E', 'X'): #stage3-eq=1  p*=[4.26 3.52]  Pi=[0.381  0.5105]
+  theta=('X', 'E'): #stage3-eq=1  p*=[3.52 4.26]  Pi=[0.5105 0.381 ]
+  theta=('X', 'X'): #stage3-eq=1  p*=[2.893 2.893]  Pi=[0.2532 0.2532]
+  hawk-dove pattern: serve-alone-profitable=True, serve-together-dominated=True
+  => pure stage-2 equilibria: (E,X) and (X,E): True
+
+======================================================================
+COMPARATIVE-STATICS SIGNS (serving branch, case U2-style)
+  baseline: #eq=1 p=[3.608  3.4919] s_in=[0.4981 0.3483] s0_in=0.1536
+  after dA2=+0.3: #eq=1 p=[3.6539 3.6297] s_in=[0.5125 0.3203] s0_in=0.1672
+  signs: ds1=+0.0145 (predict +), ds2=-0.0281 (predict -), ds_pickup=+0.0136 (predict +)
+  carrier HHI (within home delivery): 0.5157 -> 0.5267  (concentration rises)
+  after dB2=+0.15: ds1=+0.0063 (+), ds2=-0.0121 (-)

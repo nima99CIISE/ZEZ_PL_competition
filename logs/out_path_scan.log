@@ -1,0 +1,5 @@
+equilibrium aggregate H*=6.6717
+branch exists on entire grid: True
+min over H of (s_i - sigma_i): [0.2806  0.14066]  (both > 0 required)
+max over H of Phi'(H): 1.12596  (< 1 required)
+min over H of withdrawal-domination margin: [0.61584 0.24353]  (> 0 required)

@@ -1,0 +1,22 @@
+======================================================================
+CASE U: Dutch-calibrated style duopoly (condition sigma satisfied)
+sigma thresholds: [0.0045468  0.00587139]
+number of distinct equilibria found from 120 starts: 1
+  p*=[3.0618 3.4675]  s*=[0.0911 0.0411]  s0=0.8678
+  FOC residual: [2.27838188e-08 2.55907828e-08]
+  s vs sigma:  [0.09112004 0.04105063] >= [0.0045468  0.00587139] ? True
+  MC=[2.1644 2.617 ]  markup=[0.8974 0.8506]  MC+mk=[3.0618 3.4675]
+  dpsi/dH per firm: [-0.01162 -0.02055]  vs s_i: [0.09112 0.04105]  -> Phi'=-0.03216 < sum s=0.13217: True
+
+Concavity threshold vs sigma (sufficient, conservative):
+  firm 0: exact pi''=0 at s=4.46e-03; sigma (sufficient)=4.55e-03; sigma>=exact: True
+  firm 1: exact pi''=0 at s=5.73e-03; sigma (sufficient)=5.87e-03; sigma>=exact: True
+
+======================================================================
+CASE M: scan B to find multiplicity (symmetric duopoly)
+  B=1.5: sigma=0.202  #eq=1  ['p=[25. 25.] s=[0. 0.]']
+  B=2.0: sigma=0.360  #eq=1  ['p=[25. 25.] s=[0. 0.]']
+  B=2.5: sigma=0.562  #eq=1  ['p=[25. 25.] s=[0. 0.]']
+  B=3.0: sigma=0.810  #eq=1  ['p=[25. 25.] s=[0. 0.]']
+  B=3.5: sigma=1.103  #eq=1  ['p=[25. 25.] s=[0. 0.]']
+  B=4.0: sigma=1.440  #eq=1  ['p=[25. 25.] s=[0. 0.]']

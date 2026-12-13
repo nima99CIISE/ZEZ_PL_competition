@@ -1,0 +1,85 @@
+==========================================================================
+1. primitives and derived quantities
+==========================================================================
+LAM = 62875 parcels/day, dbar = 800.5 /km2/day
+generalised cost per km, local : {'D': 1.4545, 'E': 1.139, 'B': 0.792}
+generalised cost per km, l-haul: {'D': 0.6715, 'E': 0.401}
+h (EUR/parcel) D,E,S: 0.783 0.738 0.8064
+b (routing) D,E,S   : 0.9534 0.7466 0.4514
+hub facility cost f_s = 46.58 EUR/day
+
+geometry (km): carrier 1 / carrier 2
+  R=0: in-zone stem 8.000/10.000 (in-city 5.000/5.000); annulus diesel 8.398/10.316, straight 8.398/10.316;
+  R=1: in-zone stem 8.016/10.013 (in-city 5.006/5.000); annulus diesel 8.413/10.329, straight 8.413/10.329; N=1, d_B=1.132, feeder 7.000/9.000
+  R=2: in-zone stem 8.063/10.050 (in-city 5.024/4.998); annulus diesel 8.461/10.367, straight 8.461/10.367; N=2, d_B=1.500, feeder 8.000/10.000
+  R=3: in-zone stem 8.141/10.113 (in-city 5.048/4.990); annulus diesel 8.542/10.430, straight 8.542/10.430; N=3, d_B=1.770, feeder 8.233/10.193
+  R=4: in-zone stem 8.253/10.201 (in-city 5.070/4.964); annulus diesel 8.655/10.520, straight 8.655/10.520;
+  R=5: in-zone stem 8.398/10.316 (in-city 5.054/4.883); annulus diesel 8.803/10.635, straight 8.803/10.635;
+==========================================================================
+2. baseline calibration (no zone, all diesel)
+==========================================================================
+alpha = [3.5515 2.8694]  A0 = [0.879  0.8905]  B0 = [0.0337 0.0337]
+prices = [3.15  2.723]  shares = [0.47 0.34]  pickup = 0.19
+profits = [1.0442 0.6035]  CS = 1.9771  W0 = 3.6195
+diesel vkm per parcel potential = 0.10393  -> 6535 km/day
+global best-response iteration from 40 random starts: 1 equilibrium
+  tour time diesel van: 7.73 h (stops 200, local 7.9 km)
+  tour time compact e-van: 2.37 h (stops 48, local 1.9 km)
+  tour time full-size e-van: 7.73 h (stops 200, local 7.9 km)
+==========================================================================
+3. no-policy technology equilibrium (A12) by e-van class
+==========================================================================
+compact (C_E=48): no-zone technology game NE = ['D-D']; profits {'D-D': [1.0442, 0.6035], 'D-E': [1.0794, 0.5596], 'E-D': [0.9837, 0.6244], 'E-E': [1.0172, 0.5789]}
+   laissez-faire game with a designated zone, full set, 100 radii: equilibria = ["(('D', 'D'), ('D', 'D'))"]
+fullsize (C_E=200): no-zone technology game NE = ['E-E']; profits {'D-D': [1.0442, 0.6035], 'D-E': [1.0266, 0.6293], 'E-D': [1.0792, 0.5931], 'E-E': [1.0612, 0.6185]}
+   laissez-faire game with a designated zone, full set, 100 radii: equilibria = ["(('E', 'E'), ('E', 'E'))"]
+no-policy equilibrium along C_E: [(np.float64(92.0), np.float64(96.0), 'D-D', 'E-E')]
+refined capacity thresholds: [(np.float64(93.16), 'D-D', 'E-E')]
+==========================================================================
+4. mandate: full stage-2 set {E,S,X} x out-of-zone {D,E}, 100 radii
+==========================================================================
+[6s] all stage-3 solves converged: True
+number of pure architecture equilibria per radius: [1]
+path on grid: [(0.05, 'E-E'), (0.495, 'S-E'), (0.545, 'S-S'), (3.515, 'E-E')]
+  switch at R = 0.4780 km (tolerance 1e-4): E-E:DD -> S-E:DD
+  switch at R = 0.5411 km (tolerance 1e-4): S-E:DD -> S-S:DD
+  switch at R = 3.5000 km (tolerance 1e-4): S-S:DD -> E-E:DD
+gain from serving over the best exit deviation, per unit of in-zone demand: at least 0.652 (carrier 1), 0.345 (carrier 2) EUR
+smallest gain from serving over the best exit deviation: carrier 1 0.0001, carrier 2 0.0000 (EUR per parcel potential)
+smallest loss from any unilateral deviation along the path: 9.75e-06
+at R=2.97 (S-S:DD): serving profits [1.0405 0.6025], best exit payoffs [0.7376 0.4366]
+radii with an equilibrium involving exit: []
+==========================================================================
+5. hypotheses of Theorem 2 / Propositions 2-3 along the equilibrium path
+==========================================================================
+s_i >= sigma_i: True | Phi' < sum s < 1: True | N1 > N2: True
+sigma_i range: 2.80e-05 .. 5.01e-05
+  R=0.30 E-E:DD: u=(+0.00343,+0.00389) dH/dR=-0.01070 burden=+0.00076 aggregate=-0.00039 dln(s1/s2)/dR=+0.00038 (finite diff +0.00038)
+  R=0.99 S-S:DD: u=(+0.00220,+0.00114) dH/dR=-0.00481 burden=-0.00015 aggregate=-0.00017 dln(s1/s2)/dR=-0.00032 (finite diff -0.00032)
+  R=1.49 S-S:DD: u=(+0.00890,+0.00734) dH/dR=-0.02356 burden=+0.00068 aggregate=-0.00085 dln(s1/s2)/dR=-0.00017 (finite diff -0.00017)
+  R=1.98 S-S:DD: u=(+0.00991,+0.00786) dH/dR=-0.02576 burden=+0.00061 aggregate=-0.00093 dln(s1/s2)/dR=-0.00032 (finite diff -0.00032)
+  R=2.18 S-S:DD: u=(+0.01313,+0.01091) dH/dR=-0.03483 burden=+0.00103 aggregate=-0.00125 dln(s1/s2)/dR=-0.00022 (finite diff -0.00022)
+  R=3.02 S-S:DD: u=(+0.02126,+0.01825) dH/dR=-0.05699 burden=+0.00194 aggregate=-0.00205 dln(s1/s2)/dR=-0.00011 (finite diff -0.00011)
+  R=4.01 E-E:DD: u=(+0.04860,+0.05276) dH/dR=-0.13753 burden=+0.00989 aggregate=-0.00533 dln(s1/s2)/dR=+0.00456 (finite diff +0.00456)
+  van branch E-E at R=1.0: u=(+0.01158,+0.01308) dH/dR=-0.03591 conc=+0.00126
+  van branch E-E at R=2.0: u=(+0.02344,+0.02626) dH/dR=-0.07136 conc=+0.00248
+  van branch E-E at R=3.0: u=(+0.03577,+0.03955) dH/dR=-0.10564 conc=+0.00360
+  van branch E-E at R=4.0: u=(+0.04848,+0.05264) dH/dR=-0.13725 conc=+0.00455
+  van branch, 49 radii: u2 >= u1 >= 0, N1 > N2 and concentration derivative positive: True
+==========================================================================
+5b. decomposition of the compliance premium per in-zone parcel at R = 3
+==========================================================================
+  carrier 1, compact: stop-time -0.0450, operating cost at equal capacity -0.0243, capacity +0.2214, routing -0.0107  => premium +0.1414 EUR/parcel
+  carrier 1, fullsize: stop-time -0.0450, operating cost at equal capacity -0.0243, capacity +0.0000, routing -0.0107  => premium -0.0800 EUR/parcel
+  carrier 1, compact, time costs x1.3: stop-time -0.0585, operating cost at equal capacity -0.0255, capacity +0.2853, routing -0.0113  => premium +0.1899 EUR/parcel
+  carrier 1, hubs: handling and stems +0.0489, routing -0.0259, coverage +0.0131  => premium +0.0362 EUR/parcel
+  carrier 2, compact: stop-time -0.0450, operating cost at equal capacity -0.0296, capacity +0.2450, routing -0.0125  => premium +0.1579 EUR/parcel
+  carrier 2, fullsize: stop-time -0.0450, operating cost at equal capacity -0.0296, capacity +0.0000, routing -0.0125  => premium -0.0871 EUR/parcel
+  carrier 2, compact, time costs x1.3: stop-time -0.0585, operating cost at equal capacity -0.0310, capacity +0.3155, routing -0.0133  => premium +0.2127 EUR/parcel
+  carrier 2, hubs: handling and stems +0.0382, routing -0.0304, coverage +0.0182  => premium +0.0259 EUR/parcel
+==========================================================================
+6. stage-3 continuation subgames: multistart search for multiple price equilibria
+==========================================================================
+profiles checked: 40 | number of price equilibria found per subgame: [1]
+
+wrote out/baseline.json
